@@ -1,0 +1,28 @@
+{
+  "name": "syncwrite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SyncWrite - Real-time Collaborative Markdown Editor using Next.js, TipTap, Yjs CRDT, Express, and PostgreSQL",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix collaboration-server install && npm --prefix frontend install",
+    "dev": "concurrently -n \"API,COLLAB,WEB\" -c \"cyan,magenta,green\" \"npm --prefix backend run dev\" \"npm --prefix collaboration-server run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:collab": "npm --prefix collaboration-server run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix collaboration-server run build && npm --prefix frontend run build",
+    "start": "concurrently -n \"API,COLLAB,WEB\" -c \"cyan,magenta,green\" \"npm --prefix backend run start\" \"npm --prefix collaboration-server run start\" \"npm --prefix frontend run start\"",
+    "db:generate": "npm --prefix backend run prisma:generate",
+    "db:migrate": "npm --prefix backend run prisma:migrate",
+    "db:deploy": "npm --prefix backend run prisma:deploy",
+    "db:seed": "npm --prefix backend run prisma:seed",
+    "lint": "npm --prefix backend run lint && npm --prefix collaboration-server run lint && npm --prefix frontend run lint",
+    "test:backend": "npm --prefix backend test",
+    "test:collab": "npm --prefix collaboration-server test",
+    "test:e2e": "npm --prefix frontend run test:e2e",
+    "test": "npm run test:backend && npm run test:collab"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.4.2"
+  }
+}

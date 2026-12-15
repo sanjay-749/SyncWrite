@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+/* TipTap / ProseMirror collaborative editor styles */
+.ProseMirror {
+  outline: none;
+  min-height: 62vh;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #0f172a;
+}
+
+.ProseMirror > * + * {
+  margin-top: 0.75em;
+}
+
+.ProseMirror h1 {
+  @apply text-3xl font-bold tracking-tight text-slate-900 mt-6 mb-3;
+}
+
+.ProseMirror h2 {
+  @apply text-2xl font-semibold tracking-tight text-slate-900 mt-5 mb-2;
+}
+
+.ProseMirror h3 {
+  @apply text-xl font-semibold text-slate-800 mt-4 mb-2;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #94a3b8;
+  pointer-events: none;
+  height: 0;
+}
+
+.ProseMirror ul {
+  @apply list-disc pl-6 space-y-1;
+}
+
+.ProseMirror ol {
+  @apply list-decimal pl-6 space-y-1;
+}
+
+.ProseMirror ul[data-type="taskList"] {
+  @apply list-none pl-1 space-y-1.5;
+}
+
+.ProseMirror ul[data-type="taskList"] li {
+  @apply flex items-start gap-2.5;
+}
+
+.ProseMirror ul[data-type="taskList"] li > label {
+  @apply mt-1 select-none;
+}
+
+.ProseMirror ul[data-type="taskList"] li > label input[type="checkbox"] {
+  @apply h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer;
+}
+
+.ProseMirror ul[data-type="taskList"] li > div {
+  @apply flex-1;
+}
+
+.ProseMirror ul[data-type="taskList"] li[data-checked="true"] > div {
+  @apply line-through text-slate-400;
+}
+
+.ProseMirror blockquote {
+  @apply border-l-4 border-blue-500 bg-blue-50/50 pl-4 py-1.5 pr-3 italic text-slate-700 rounded-r-md;
+}
+
+.ProseMirror code {
+  @apply font-mono text-[0.88em] bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded border border-slate-200;
+}
+
+.ProseMirror pre {
+  @apply font-mono text-sm bg-slate-900 text-slate-100 rounded-lg p-4 overflow-x-auto my-4;
+}
+
+.ProseMirror pre code {
+  @apply bg-transparent border-0 p-0 text-inherit text-[13.5px];
+}
+
+.ProseMirror hr {
+  @apply border-t border-slate-200 my-6;
+}
+
+.ProseMirror a {
+  @apply text-blue-600 underline underline-offset-2 hover:text-blue-700 cursor-pointer;
+}
+
+.ProseMirror table {
+  @apply border-collapse w-full my-4 text-sm overflow-hidden rounded-lg border border-slate-200;
+}
+
+.ProseMirror th,
+.ProseMirror td {
+  @apply border border-slate-200 px-3 py-2 text-left align-top;
+}
+
+.ProseMirror th {
+  @apply bg-slate-50 font-semibold text-slate-700;
+}
+
+/* Live Collaboration Cursors (Yjs Awareness) */
+.collaboration-cursor__caret {
+  position: relative;
+  margin-left: -1px;
+  margin-right: -1px;
+  border-left: 2px solid #2563eb;
+  border-right: 1px solid transparent;
+  word-break: normal;
+  pointer-events: none;
+  transition: transform 60ms linear;
+}
+
+.collaboration-cursor__label {
+  position: absolute;
+  top: -1.45em;
+  left: -1px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 4px 4px 4px 0;
+  user-select: none;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  z-index: 20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collaboration-cursor__caret {
+    transition: none;
+  }
+}

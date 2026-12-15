@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator collabClient {
+  provider = "prisma-client-js"
+  output   = "../../collaboration-server/node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PermissionRole {
+  VIEWER
+  EDITOR
+}
+
+enum LinkAccess {
+  PRIVATE
+  VIEWER
+  EDITOR
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  avatar       String?
+  avatarColor  String   @default("#2563EB")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  ownedDocuments  Document[]           @relation("DocumentOwner")
+  editedDocuments Document[]           @relation("DocumentLastEditor")
+  permissions     DocumentPermission[]
+  sessions        Session[]
+  versions        DocumentVersion[]
+  stars           DocumentStar[]
+
+  @@index([email])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userAgent String?
+  ipAddress String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Document {
+  id              String     @id @default(cuid())
+  title           String     @default("Untitled Document")
+  ownerId         String
+  owner           User       @relation("DocumentOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  lastEditedById  String?
+  lastEditedBy    User?      @relation("DocumentLastEditor", fields: [lastEditedById], references: [id], onDelete: SetNull)
+  contentMarkdown String     @default("") @db.Text
+  linkAccess      LinkAccess @default(PRIVATE)
+  shareToken      String     @unique @default(cuid())
+  isTrashed       Boolean    @default(false)
+  trashedAt       DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  state       DocumentState?
+  permissions DocumentPermission[]
+  versions    DocumentVersion[]
+  stars       DocumentStar[]
+
+  @@index([ownerId, updatedAt])
+  @@index([shareToken])
+  @@index([isTrashed])
+}
+
+model DocumentStar {
+  id         String   @id @default(cuid())
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([documentId, userId])
+  @@index([userId])
+}
+
+model DocumentPermission {
+  id           String         @id @default(cuid())
+  documentId   String
+  document     Document       @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  userId       String?
+  user         User?          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invitedEmail String
+  role         PermissionRole @default(VIEWER)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@unique([documentId, invitedEmail])
+  @@index([userId])
+  @@index([invitedEmail])
+}
+
+model DocumentState {
+  id           String   @id @default(cuid())
+  documentId   String   @unique
+  document     Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  yjsState     Bytes
+  stateVersion Int      @default(1)
+  updatedAt    DateTime @updatedAt
+}
+
+model DocumentVersion {
+  id              String   @id @default(cuid())
+  documentId      String
+  document        Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdById     String
+  createdBy       User     @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  label           String?
+  title           String
+  contentMarkdown String   @db.Text
+  yjsState        Bytes?
+  createdAt       DateTime @default(now())
+
+  @@index([documentId, createdAt])
+}
