@@ -15,6 +15,9 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET || "syncwrite_dev_jwt_secret_change_me",
   wsTokenSecret: process.env.WS_TOKEN_SECRET || "syncwrite_dev_ws_secret_change_me",
   cookieName: process.env.COOKIE_NAME || "syncwrite_session",
+  // Use "none" only when frontend and API are on different sites (for example,
+  // separate railway.app domains). Prefer "lax" with same-site custom domains.
+  cookieSameSite: process.env.COOKIE_SAME_SITE === "none" ? "none" : "lax",
   sessionTtlDays: Number(process.env.SESSION_TTL_DAYS || 7),
   frontendUrl: process.env.FRONTEND_URL || "http://localhost:3000",
   collabUrl: process.env.NEXT_PUBLIC_COLLAB_URL || "ws://localhost:1234",
