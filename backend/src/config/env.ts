@@ -4,6 +4,9 @@ import path from "path";
 dotenv.config({ path: path.resolve(__dirname, "../../../.env") });
 dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 
+const cookieSameSite: "none" | "lax" =
+  process.env.COOKIE_SAME_SITE === "none" ? "none" : "lax";
+
 export const env = {
   nodeEnv: process.env.NODE_ENV || "development",
   // Railway injects PORT for each service. Keep the service-specific variable
@@ -17,7 +20,7 @@ export const env = {
   cookieName: process.env.COOKIE_NAME || "syncwrite_session",
   // Use "none" only when frontend and API are on different sites (for example,
   // separate railway.app domains). Prefer "lax" with same-site custom domains.
-  cookieSameSite: process.env.COOKIE_SAME_SITE === "none" ? "none" : "lax",
+  cookieSameSite,
   sessionTtlDays: Number(process.env.SESSION_TTL_DAYS || 7),
   frontendUrl: process.env.FRONTEND_URL || "http://localhost:3000",
   collabUrl: process.env.NEXT_PUBLIC_COLLAB_URL || "ws://localhost:1234",
