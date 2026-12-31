@@ -6,7 +6,9 @@ dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 
 export const env = {
   nodeEnv: process.env.NODE_ENV || "development",
-  port: Number(process.env.BACKEND_PORT || 4000),
+  // Railway injects PORT for each service. Keep the service-specific variable
+  // as a fallback for local development and non-Railway deployments.
+  port: Number(process.env.PORT || process.env.BACKEND_PORT || 4000),
   databaseUrl:
     process.env.DATABASE_URL ||
     "postgresql://syncwrite:syncwrite_dev_password@localhost:5432/syncwrite?schema=public",
