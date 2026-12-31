@@ -6,7 +6,7 @@ import { AuthenticatedRequest } from "../types";
 function setSessionCookie(res: Response, rawToken: string) {
   res.cookie(env.cookieName, rawToken, {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: env.cookieSameSite,
     secure: env.nodeEnv === "production",
     path: "/",
     maxAge: env.sessionTtlDays * 24 * 60 * 60 * 1000,
@@ -46,7 +46,7 @@ export async function logout(req: AuthenticatedRequest, res: Response, next: Nex
     await authService.logoutSession(req.sessionId);
     res.clearCookie(env.cookieName, {
       httpOnly: true,
-      sameSite: "lax",
+      sameSite: env.cookieSameSite,
       secure: env.nodeEnv === "production",
       path: "/",
     });
